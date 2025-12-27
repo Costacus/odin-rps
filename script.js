@@ -15,7 +15,7 @@ function getComputerChoice()
 
 function getHumanChoice()
 {
-    return prompt("Enter choice: ").toLowerCase();   
+    return prompt("Enter choice: (rock, paper, scissor)").toLowerCase();   
 }
 
 function playRound(computerChoice, humanChoice)
