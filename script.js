@@ -20,17 +20,21 @@ function getHumanChoice()
 
 function playRound(computerChoice, humanChoice)
 {
-    if(computerChoice===humanChoice) return 0;
+    if(computerChoice===humanChoice) 
+    {
+        console.log("Tie! Both picked " + humanChoice);
+        return 0;
+    }
     if(computerChoice==="rock")
     {
         if(humanChoice==="paper")
         {
-            console.log("You won the round! :)");
+            console.log("You won the round! :) - paper beats rock");
             return 1;
         }
         if(humanChoice==="scissor")
         {
-            console.log("You lost the round :(");
+            console.log("You lost the round :( - rock beats paper");
             return -1;
         }
     }
@@ -38,12 +42,12 @@ function playRound(computerChoice, humanChoice)
     {
         if(humanChoice==="rock")
         {
-            console.log("You lost the round :(");
+            console.log("You lost the round :( - paper beats rock");
             return -1;
         }
         if(humanChoice==="scissor")
         {
-            console.log("You won the round! :)");
+            console.log("You won the round! :) - scissor beats paper");
             return 1;
         }
     }
@@ -51,12 +55,12 @@ function playRound(computerChoice, humanChoice)
     {
         if(humanChoice==="rock")
         {
-            console.log("You won the round! :)");
+            console.log("You won the round! :) - rock beats scissor");
             return 1;
         }
         if(humanChoice==="paper")
         {
-            console.log("You lost the round :(");
+            console.log("You lost the round :( - scissor beats paper");
             return -1;
         }
     }
@@ -71,9 +75,13 @@ function playGame()
         scoreChange = playRound(getComputerChoice(), getHumanChoice());
         if(scoreChange == 1)
             humanScore++;
-        if(scoreChange == -1)
-            computerScore--;
+        else if(scoreChange == -1)
+            computerScore++;
     }
+    console.log(` ----- FINAL SCORE ----- \nYour score: ${humanScore}\nComputer's score: ${computerScore}\n ----- FINAL SCORE ----- `);
     if(humanScore > computerScore) console.log("You won the game!!!");
-    else console.log("You lost the game...");
+    else if (computerScore > humanScore) console.log("You lost the game...");
+    else console.log("Draw!!! ");
 }
+
+playGame();
